@@ -29,7 +29,9 @@ public class ExceptionCatcher {
 	static final AtomicInteger sentCount = new AtomicInteger();
 
 	public static synchronized void initialize(String serverEndpoint, String service) {
-		if (initialized) return;
+		if (initialized) {
+			return;
+		}
 		
 		serviceName = service;
 		api = RestProxyFactory.createProxy(ExceptionResourceInterface.class, serverEndpoint + "/api");
@@ -55,7 +57,9 @@ public class ExceptionCatcher {
 	}
 
 	public static synchronized void initialize() {
-		if (initialized) return;
+		if (initialized) {
+			return;
+		}
 		
 		String endpoint = System.getenv("AGR_EXCEPTIONAL_ENDPOINT");
 		if (endpoint == null) {
@@ -98,7 +102,7 @@ public class ExceptionCatcher {
 
 		if (api == null || sender == null) {
 			System.err.println("[agr_exceptional] Not initialized, logging to stderr:");
-			t.printStackTrace(System.err);
+			//t.printStackTrace(System.err);
 			return;
 		} else {
 			t.printStackTrace(System.err);
