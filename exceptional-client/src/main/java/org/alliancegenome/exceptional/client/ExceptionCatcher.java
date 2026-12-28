@@ -101,7 +101,7 @@ public class ExceptionCatcher {
 		}
 
 		if (api == null || sender == null) {
-			System.err.println("[agr_exceptional] Not initialized, logging to stderr:");
+			//System.err.println("[agr_exceptional] Not initialized, logging to stderr:");
 			//t.printStackTrace(System.err);
 			return;
 		} else {
